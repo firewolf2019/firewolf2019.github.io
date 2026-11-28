@@ -256,25 +256,32 @@
       : "<h4>核心要点</h4><ul>" + corePts + "</ul>";
     var savedCode = null;
     try { savedCode = localStorage.getItem("lc200.code." + num); } catch (e) {}
-    var editorCode = savedCode || (window.JUDGE ? window.JUDGE.getDefaultCode(num) : (sol && sol.code ? sol.code : ""));
+    var editorCode = savedCode !== null ? savedCode : (window.JUDGE ? window.JUDGE.getDefaultCode(num) : (sol && sol.code ? sol.code : ""));
     var testBtn = window.JUDGE && window.JUDGE.hasTests(num)
       ? '<button class="state-btn" data-test="' + num + '">测用例</button>' : "";
     var code = '<h4>Python 练习 <span class="judge-tag">浏览器内运行</span></h4>' +
       '<div class="judge"><div class="judge-bar">' +
       '<button class="state-btn" data-run="' + num + '">运行</button>' + testBtn +
+      '<button class="state-btn" data-clear="' + num + '">清空</button>' +
       '<button class="state-btn" data-reset="' + num + '">重置</button>' +
       '<span class="judge-status" data-status="' + num + '"></span></div>' +
       '<textarea class="code-editor" data-code="' + num + '" spellcheck="false">' + esc(editorCode) + "</textarea>" +
       '<div class="judge-out" data-out="' + num + '"></div></div>';
     var st = state.status[num];
     var dn = st === "done";
-    var link = "https://leetcode.cn/problemset/?search=" + encodeURIComponent(p[0] + " " + p[1]);
+    var meta = (window.LC_META || {})[num] || {};
+    var link = meta.slug
+      ? "https://leetcode.cn/problems/" + meta.slug + "/"
+      : "https://leetcode.cn/problemset/?search=" + encodeURIComponent(p[0] + " " + p[1]);
+    var briefHtml = meta.brief
+      ? '<div class="brief"><div class="brief-k">题意</div><p>' + esc(meta.brief) + '</p></div>'
+      : "";
     el.innerHTML =
-      '<div class="detail-grid"><div>' + idea +
+      '<div class="detail-grid"><div>' + briefHtml + idea +
       '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' +
       '<button class="state-btn' + (dn ? " done" : "") + '" data-num="' + num + '" data-st="' + (dn ? "" : "done") + '">' + (dn ? "已掌握 ✓" : "标记掌握") + "</button>" +
       '<button class="state-btn' + (st === "review" ? " review" : "") + '" data-num="' + num + '" data-st="review">需复习</button>' +
-      '<a class="state-btn" href="' + link + '" target="_blank" rel="noopener">LeetCode 原题 ↗</a>' +
+      '<a class="state-btn" href="' + link + '" target="_blank" rel="noopener">查看完整题目 ↗</a>' +
       "</div></div><div>" + code + "</div></div>";
     el.style.display = "block";
     openNum = num;
@@ -324,6 +331,15 @@
     if (runBtn) { runJudge(parseInt(runBtn.dataset.run, 10), "run"); return; }
     var testBtnEl = t.closest("[data-test]");
     if (testBtnEl) { runJudge(parseInt(testBtnEl.dataset.test, 10), "test"); return; }
+    var clearBtn = t.closest("[data-clear]");
+    if (clearBtn) {
+      var cn = parseInt(clearBtn.dataset.clear, 10);
+      var ced = document.querySelector('[data-code="' + cn + '"]');
+      if (ced) { ced.value = ""; saveCode(cn, ""); ced.focus(); }
+      var cout = document.querySelector('[data-out="' + cn + '"]');
+      if (cout) cout.innerHTML = "";
+      return;
+    }
     var resetBtn = t.closest("[data-reset]");
     if (resetBtn) {
       var rn = parseInt(resetBtn.dataset.reset, 10);
