@@ -252,9 +252,18 @@
       ? "<h4>思路拆解</h4><ul>" + sol.idea.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") +
         "</ul><h4>要点备忘</h4><ul>" + corePts + "</ul>"
       : "<h4>核心要点</h4><ul>" + corePts + "</ul>";
-    var code = sol && sol.code
-      ? "<h4>Python 参考解法</h4><pre>" + esc(sol.code) + "</pre>"
-      : '<p class="empty">详细题解整理中·上方要点已覆盖核心套路; 也可在 solutions.js 中按题号补充。</p>';
+    var savedCode = null;
+    try { savedCode = localStorage.getItem("lc200.code." + num); } catch (e) {}
+    var editorCode = savedCode || (window.JUDGE ? window.JUDGE.getDefaultCode(num) : (sol && sol.code ? sol.code : ""));
+    var testBtn = window.JUDGE && window.JUDGE.hasTests(num)
+      ? '<button class="state-btn" data-test="' + num + '">测用例</button>' : "";
+    var code = '<h4>Python 练习 <span class="judge-tag">浏览器内运行</span></h4>' +
+      '<div class="judge"><div class="judge-bar">' +
+      '<button class="state-btn" data-run="' + num + '">运行</button>' + testBtn +
+      '<button class="state-btn" data-reset="' + num + '">重置</button>' +
+      '<span class="judge-status" data-status="' + num + '"></span></div>' +
+      '<textarea class="code-editor" data-code="' + num + '" spellcheck="false">' + esc(editorCode) + "</textarea>" +
+      '<div class="judge-out" data-out="' + num + '"></div></div>';
     var st = state.status[num];
     var dn = st === "done";
     var link = "https://leetcode.cn/problemset/?search=" + encodeURIComponent(p[0] + " " + p[1]);
@@ -276,7 +285,7 @@
     rerender();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "/" && document.activeElement !== document.getElementById("q")) {
+    if (e.key === "/" && document.activeElement !== document.getElementById("q") && !/^(INPUT|TEXTAREA)$/.test((document.activeElement && document.activeElement.tagName) || "")) {
       e.preventDefault();
       document.getElementById("q").focus();
     }
@@ -309,6 +318,17 @@
   document.addEventListener("click", function (e) {
     var t = e.target;
     if (t.id === "dailySwap") { dailyNum = null; renderDaily(); return; }
+    var runBtn = t.closest("[data-run]");
+    if (runBtn) { runJudge(parseInt(runBtn.dataset.run, 10), "run"); return; }
+    var testBtnEl = t.closest("[data-test]");
+    if (testBtnEl) { runJudge(parseInt(testBtnEl.dataset.test, 10), "test"); return; }
+    var resetBtn = t.closest("[data-reset]");
+    if (resetBtn) {
+      var rn = parseInt(resetBtn.dataset.reset, 10);
+      var ed = document.querySelector('[data-code="' + rn + '"]');
+      if (ed && window.JUDGE) { ed.value = window.JUDGE.getDefaultCode(rn); saveCode(rn, ed.value); }
+      return;
+    }
     if (t.closest("[data-toggle]")) { toggleDetail(parseInt(t.closest("[data-toggle]").dataset.toggle, 10)); return; }
     var openBtn = t.closest("[data-open]");
     if (openBtn) { toggleDetail(parseInt(openBtn.dataset.open, 10), true); return; }
@@ -317,6 +337,52 @@
       setStatus(parseInt(st.dataset.num, 10), st.dataset.st === "" ? null : st.dataset.st);
       if (openNum !== null) { var num = openNum; openNum = null; toggleDetail(num, true); }
     }
+  });
+
+  function saveCode(num, code) {
+    try { localStorage.setItem("lc200.code." + num, code); } catch (e) {}
+  }
+  async function runJudge(num, mode) {
+    var ed = document.querySelector('[data-code="' + num + '"]');
+    var out = document.querySelector('[data-out="' + num + '"]');
+    var status = document.querySelector('[data-status="' + num + '"]');
+    if (!ed || !out || !window.JUDGE) return;
+    var code = ed.value;
+    saveCode(num, code);
+    if (status) status.textContent = "加载 Python 运行时…";
+    out.innerHTML = "";
+    try {
+      if (mode === "test") {
+        var results = await window.JUDGE.test(num, code);
+        var pass = results.filter(function (r) { return r.ok; }).length;
+        out.innerHTML = results.map(function (r, i) {
+          return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "✓" : "✗") + " 用例 " + (i + 1) +
+            (r.ok ? "" : "  期望 " + esc(r.want) + "  实际 " + esc(r.got)) + "</div>";
+        }).join("") + '<div class="judge-sum">' + pass + " / " + results.length + " 通过" +
+          (pass === results.length ? "，全部通过" : "") + "</div>";
+      } else {
+        var stdout = await window.JUDGE.run(num, code);
+        out.innerHTML = stdout && stdout.trim()
+          ? '<pre class="judge-stdout">' + esc(stdout) + "</pre>"
+          : '<div class="judge-empty">运行成功，无输出。可加 print() 查看结果。</div>';
+      }
+    } catch (e) {
+      out.innerHTML = '<div class="fail">' + esc(e.message) + "</div>";
+    } finally {
+      if (status) status.textContent = "";
+    }
+  }
+  document.addEventListener("input", function (e) {
+    var el = e.target;
+    if (el && el.dataset && el.dataset.code) saveCode(parseInt(el.dataset.code, 10), el.value);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab" || !e.target || !e.target.dataset || !e.target.dataset.code) return;
+    e.preventDefault();
+    var ta = e.target, s = ta.selectionStart, en = ta.selectionEnd;
+    ta.value = ta.value.substring(0, s) + "    " + ta.value.substring(en);
+    ta.selectionStart = ta.selectionEnd = s + 4;
+    saveCode(parseInt(ta.dataset.code, 10), ta.value);
   });
 
   function rerender() {
