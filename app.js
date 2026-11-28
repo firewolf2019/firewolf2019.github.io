@@ -102,7 +102,7 @@
     for (var i = 6; i >= 0; i--) {
       var filled = (state.log[daysAgoStr(i)] || []).length > 0;
       var color = i === 0 ? "var(--accent)" : "var(--done)";
-      heat += '<span style="display:inline-block;width:13px;height:13px;border-radius:3px;margin:0 2px;align:middle;background:' + (filled ? color : "var(--surface-2)") + '"></span>';
+      heat += '<span style="display:inline-block;width:13px;height:13px;border-radius:3px;margin:0 2px;align:middle;background:' + (filled ? color : "var(--border)") + '"></span>';
     }
     var html =
       stat(done, "道已掌握", "done") +
