@@ -47,8 +47,11 @@
   var CAT_WEIGHT = [2, 1, 3, 2, 1, 1, 0.5, 1, 1, 1, 1, 2, 1, -2];
   PROBLEMS.forEach(function (p) {
     var raw = p[4] * 12 + (p[5] === 3 ? 18 : p[5] === 1 ? 14 : 10) + CAT_WEIGHT[p[3]];
-    p.score = Math.min(99, Math.max(45, Math.round(raw * 100 / 81)));
+    p.score = Math.round(raw * 1000 / 81) / 10;
   });
+  var GLOBAL_RANK = {};
+  PROBLEMS.slice().sort(function (a, b) { return b.score - a.score || a[0] - b[0]; })
+    .forEach(function (p, i) { GLOBAL_RANK[p[0]] = i + 1; });
 
   /* ---------- 打卡 ---------- */
   function findDoneDate(num) {
@@ -213,25 +216,24 @@
   function renderList() {
     var list = sorted(filtered());
     document.getElementById("count").textContent = list.length + " / " + PROBLEMS.length + " 题";
-    document.getElementById("list").innerHTML = list.map(rowHtml).join("");
+    document.getElementById("list").innerHTML = list.map(function (p) { return rowHtml(p, GLOBAL_RANK[p[0]]); }).join("");
   }
-  function rowHtml(p) {
+  function rowHtml(p, rank) {
     var st = state.status[p[0]];
     var cls = st === "done" ? " done" : st === "review" ? " review" : "";
     var btn = st === "done"
-      ? '<button class="state-btn done" data-num="' + p[0] + '" data-st="review">已掌握</button>'
+      ? '<button class="state-btn done" data-num="' + p[0] + '" data-st="review" title="已掌握 · 点击改为需复习">已掌握</button>'
       : st === "review"
-        ? '<button class="state-btn review" data-num="' + p[0] + '" data-st="">需复习</button>'
-        : '<button class="state-btn" data-num="' + p[0] + '" data-st="done">打卡</button>';
+        ? '<button class="state-btn review" data-num="' + p[0] + '" data-st="" title="需复习 · 点击取消标记">需复习</button>'
+        : '<button class="state-btn" data-num="' + p[0] + '" data-st="done" title="点击标记为已掌握">打卡</button>';
     var solHint = SOLUTIONS[p[0]] ? '<span class="tag">题解</span>' : "";
     return '<div class="row' + cls + '"><div class="head" data-toggle="' + p[0] + '">' +
-      '<div class="rank"><span class="s">' + p.score + '</span><span class="l">必刷指数</span></div>' +
+      '<div class="rank"><span class="s">' + rank + '</span><span class="l">排名</span></div>' +
       '<div class="p-main"><div class="p-title"><span class="p-num">#' + p[0] + "</span>" + esc(p[1]) + "</div>" +
       '<div class="p-meta"><span class="diff ' + diffCls(p[2]) + '">' + diffName(p[2]) + "</span>" +
       '<span class="tag">' + CATS[p[3]] + "</span>" +
       '<span class="tag src-' + (p[5] === 3 ? "b" : p[5] === 1 ? "h" : "c") + '">' + srcName(p[5]) + "</span>" +
       '<span class="tag freq">' + "★".repeat(Math.max(0, p[4] - 2)) + "</span>" + solHint + "</div></div>" +
-      '<span class="diff ' + diffCls(p[2]) + '" style="font-size:13px">' + diffName(p[2]) + "</span>" +
       btn + '</div><div class="detail" id="d' + p[0] + '" style="display:none"></div></div>';
   }
 
@@ -331,7 +333,18 @@
     }
     if (t.closest("[data-toggle]")) { toggleDetail(parseInt(t.closest("[data-toggle]").dataset.toggle, 10)); return; }
     var openBtn = t.closest("[data-open]");
-    if (openBtn) { toggleDetail(parseInt(openBtn.dataset.open, 10), true); return; }
+    if (openBtn) {
+      var onum = parseInt(openBtn.dataset.open, 10);
+      if (!document.getElementById("d" + onum)) {
+        filters.q = ""; filters.cat = -1; filters.diff = 0; filters.src = 0; filters.st = 0;
+        var qEl = document.getElementById("q");
+        if (qEl) qEl.value = "";
+        saveFilters();
+        rerender();
+      }
+      toggleDetail(onum, true);
+      return;
+    }
     var st = t.closest("[data-st]");
     if (st) {
       setStatus(parseInt(st.dataset.num, 10), st.dataset.st === "" ? null : st.dataset.st);
@@ -391,7 +404,7 @@
     renderSegs();
     renderList();
     var daily = document.getElementById("daily");
-    if (daily.innerHTML && !daily.dataset.collapsed) renderDaily();
+    if (daily.innerHTML && daily.dataset.collapsed !== "1") renderDaily();
     if (openNum !== null) { var n = openNum; openNum = null; toggleDetail(n, true); }
   }
   /* ---------- 备份 / 恢复(跨设备迁移打卡记录) ---------- */
