@@ -221,6 +221,8 @@ window.JUDGE = (function () {
 
   function getDefaultCode(num) {
     var sol = (window.SOLUTIONS || {})[num];
+    var sig = (window.PY_SIG || {})[num];
+    if (sig && (!sol || !sol.code)) return sig;
     if (!sol || !sol.code) {
       return "# 在这里实现你的解法, 然后点击 运行 或 测用例\ndef solve():\n    pass\n";
     }
