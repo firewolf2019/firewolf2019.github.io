@@ -150,6 +150,20 @@
   .brief { border-left: 3px solid var(--accent); background: var(--accent-dim); border-radius: 0 6px 6px 0; padding: 10px 14px; margin-bottom: 14px; }
   .brief-k { font-size: 10px; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; margin-bottom: 3px; }
   .brief p { font-size: 13px; color: var(--text-dim); line-height: 1.7; margin: 0; }
+  /* 完整题目描述 */
+  .problem { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: 14px 16px; margin-bottom: 14px; }
+  .problem-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .problem-k { font-size: 10px; letter-spacing: 1.5px; color: var(--text-faint); font-weight: 700; }
+  .problem-link { font-size: 12px; }
+  .problem-body { font-size: 13.5px; line-height: 1.8; color: var(--text-dim); }
+  .problem-body p { margin: 0 0 8px; }
+  .problem-body pre { background: #0c0e11; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: #cdd3dc; margin: 0 0 8px; white-space: pre; }
+  .problem-body code { font-family: var(--mono); font-size: 12px; background: var(--surface-2); padding: 1px 4px; border-radius: 3px; color: #ffd479; }
+  .problem-body pre code { background: none; padding: 0; color: #cdd3dc; }
+  .problem-body strong { color: var(--text); }
+  .problem-body ul, .problem-body ol { padding-left: 20px; margin: 0 0 8px; }
+  .problem-body li { margin-bottom: 4px; }
+  .problem-body img { max-width: 100%; border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -182,6 +196,7 @@
 <script src="data.js"></script>
 <script src="solutions.js"></script>
 <script src="lc-meta.js"></script>
+<script src="problem-content.js"></script>
 <script src="judge.js"></script>
 <script src="app.js"></script>
 </body>
