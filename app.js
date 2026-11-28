@@ -276,7 +276,14 @@
     var briefHtml = meta.brief
       ? '<div class="brief"><div class="brief-k">题意</div><p>' + esc(meta.brief) + '</p></div>'
       : "";
+    var fullContent = (window.PROBLEM_CONTENT || {})[num] || "";
+    var problemHtml = fullContent
+      ? '<div class="problem"><div class="problem-head"><span class="problem-k">题目描述</span>' +
+        '<a class="problem-link" href="' + link + '" target="_blank" rel="noopener">原题 ↗</a></div>' +
+        '<div class="problem-body">' + fullContent + "</div></div>"
+      : "";
     el.innerHTML =
+      problemHtml +
       '<div class="detail-grid"><div>' + briefHtml + idea +
       '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' +
       '<button class="state-btn' + (dn ? " done" : "") + '" data-num="' + num + '" data-st="' + (dn ? "" : "done") + '">' + (dn ? "已掌握 ✓" : "标记掌握") + "</button>" +
