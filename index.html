@@ -146,6 +146,10 @@
   .judge-stdout { background: #0c0e11; border: 1px solid var(--border); border-radius: 6px; padding: 10px; margin: 0; color: #cdd3dc; overflow-x: auto; white-space: pre-wrap; }
   .judge-empty { color: var(--text-faint); }
   @media (max-width: 860px) { .code-editor { min-height: 220px; } }
+  /* 题意 */
+  .brief { border-left: 3px solid var(--accent); background: var(--accent-dim); border-radius: 0 6px 6px 0; padding: 10px 14px; margin-bottom: 14px; }
+  .brief-k { font-size: 10px; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; margin-bottom: 3px; }
+  .brief p { font-size: 13px; color: var(--text-dim); line-height: 1.7; margin: 0; }
 </style>
 </head>
 <body>
@@ -177,6 +181,7 @@
 </div>
 <script src="data.js"></script>
 <script src="solutions.js"></script>
+<script src="lc-meta.js"></script>
 <script src="judge.js"></script>
 <script src="app.js"></script>
 </body>
