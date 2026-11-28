@@ -354,6 +354,12 @@
       if (ed && window.JUDGE) { ed.value = window.JUDGE.getDefaultCode(rn); saveCode(rn, ed.value); }
       return;
     }
+    var st = t.closest("[data-st]");
+    if (st) {
+      setStatus(parseInt(st.dataset.num, 10), st.dataset.st === "" ? null : st.dataset.st);
+      if (openNum !== null) { var num = openNum; openNum = null; toggleDetail(num, true); }
+      return;
+    }
     if (t.closest("[data-toggle]")) { toggleDetail(parseInt(t.closest("[data-toggle]").dataset.toggle, 10)); return; }
     var openBtn = t.closest("[data-open]");
     if (openBtn) {
@@ -367,11 +373,6 @@
       }
       toggleDetail(onum, true);
       return;
-    }
-    var st = t.closest("[data-st]");
-    if (st) {
-      setStatus(parseInt(st.dataset.num, 10), st.dataset.st === "" ? null : st.dataset.st);
-      if (openNum !== null) { var num = openNum; openNum = null; toggleDetail(num, true); }
     }
   });
 
