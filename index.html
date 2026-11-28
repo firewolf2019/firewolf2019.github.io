@@ -35,11 +35,11 @@
   .logo strong { font-family: var(--mono); font-size: 20px; letter-spacing: -0.5px; }
   .logo strong em { color: var(--accent); font-style: normal; }
   .logo span { color: var(--text-faint); font-size: 12px; }
-  .search { flex: 1; max-width: 420px; position: relative; }
+  .search { flex: 1; max-width: 420px; position: relative; margin-right: auto; }
   .search input { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 9px 14px 9px 36px; color: var(--text); font-size: 14px; outline: none; transition: border-color .15s; }
   .search input:focus { border-color: var(--accent); }
   .search svg { position: absolute; left: 11px; top: 10px; width: 16px; height: 16px; stroke: var(--text-faint); }
-  .daily-btn { margin-left: auto; background: var(--accent-dim); border: 1px solid transparent; color: var(--accent); border-radius: 6px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: var(--sans); }
+  .daily-btn { background: var(--accent-dim); border: 1px solid transparent; color: var(--accent); border-radius: 6px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: var(--sans); flex-shrink: 0; }
   .daily-btn:hover { border-color: var(--accent); }
 
   /* stats */
@@ -77,10 +77,10 @@
   .row:hover { border-color: #3a4048; }
   .row.done { border-left: 3px solid var(--done); }
   .row.review { border-left: 3px solid var(--review); }
-  .row .head { display: grid; grid-template-columns: 58px 1fr auto auto; align-items: center; gap: 14px; padding: 12px 16px; cursor: pointer; }
+  .row .head { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 14px; padding: 12px 16px; cursor: pointer; }
   .rank { text-align: center; }
   .rank .s { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent); display: block; }
-  .rank .l { font-size: 9px; color: var(--text-faint); letter-spacing: 1px; }
+  .rank .l { font-size: 9px; color: var(--text-faint); white-space: nowrap; }
   .p-main { min-width: 0; }
   .p-title { font-size: 14.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .p-num { font-family: var(--mono); color: var(--text-faint); font-size: 12px; font-weight: 400; }
@@ -117,7 +117,9 @@
   .daily .d-action { display: flex; gap: 8px; }
 
   @media (max-width: 860px) {
-    header { padding: 14px 16px; }
+    header { padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
+    .search { order: 3; flex: 1 1 100%; max-width: none; margin-right: 0; }
+    .daily-btn { padding: 7px 12px; font-size: 12px; }
     .layout { grid-template-columns: 1fr; }
     aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); padding: 14px 0; }
     .side-section { padding: 0 16px 14px; }
@@ -127,7 +129,7 @@
     .bar { display: none; }
     main { padding: 16px; }
     .row .head { grid-template-columns: 46px 1fr auto; }
-    .state-btn { display: none; }
+    .row .head .state-btn { padding: 5px 8px; font-size: 11px; }
     .stats { gap: 16px; padding: 14px 16px; }
   }
   /* 在线判题 */
