@@ -6,23 +6,56 @@
 <title>LeetCode 200+ · 必刷题单</title>
 <style>
   :root {
-    --bg: #0d1015;
-    --surface: #161b23;
-    --surface-2: #1e242e;
-    --border: #2c3340;
-    --text: #e9edf4;
-    --text-dim: #a4aebc;
-    --text-faint: #6e7787;
-    --accent: #ffc24b;
-    --accent-dim: rgba(255, 194, 75, .10);
-    --easy: #3ddc84;
+    --bg: #101214;
+    --surface: #181a1e;
+    --surface-2: #202329;
+    --border: #2d3138;
+    --border-hover: #3f444d;
+    --text: #eceef2;
+    --text-dim: #a8adb8;
+    --text-faint: #737a86;
+    --accent: #f2b84b;
+    --accent-dim: rgba(242, 184, 75, .10);
+    --easy: #4ade80;
     --mid: #f5d90a;
     --hard: #ff6b6b;
+    --code-bg: #0b0d0f;
+    --code-text: #cdd3dc;
+    --inline-code: #ffd479;
+    --header-bg: rgba(16, 18, 20, .94);
     --done: #34d399;
     --review: #60a5fa;
     --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
     --sans: "Inter", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   }
+
+  /* 浅色主题 */
+  html[data-theme="light"] {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #f0f2f5;
+    --border: #e2e5ea;
+    --border-hover: #c9ceda;
+    --text: #171a1f;
+    --text-dim: #4b5563;
+    --text-faint: #8a93a2;
+    --accent: #b06f0b;
+    --accent-dim: rgba(176, 111, 11, .10);
+    --easy: #15803d;
+    --mid: #a16207;
+    --hard: #b91c1c;
+    --done: #0f9d58;
+    --review: #1d4ed8;
+    --code-bg: #f3f4f6;
+    --code-text: #1f2937;
+    --inline-code: #b45309;
+    --header-bg: rgba(246, 247, 249, .94);
+  }
+  html[data-theme="light"] .tag.src-h { color: #15803d; background: rgba(21, 128, 61, .08); }
+  html[data-theme="light"] .tag.src-c { color: #1d4ed8; background: rgba(29, 78, 216, .08); }
+  html[data-theme="light"] .row.done { border-left-color: #0f9d58; }
+
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; }
   ::selection { background: var(--accent-dim); }
@@ -30,7 +63,7 @@
   a { color: var(--accent); text-decoration: none; }
 
   /* header */
-  header { display: flex; align-items: center; gap: 16px; padding: 18px 28px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(16,18,22,.92); backdrop-filter: blur(8px); z-index: 50; }
+  header { display: flex; align-items: center; gap: 16px; padding: 18px 28px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--header-bg); backdrop-filter: blur(8px); z-index: 50; }
   .logo { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
   .logo strong { font-family: var(--mono); font-size: 20px; letter-spacing: -0.5px; }
   .logo strong em { color: var(--accent); font-style: normal; }
@@ -74,7 +107,7 @@
 
   /* problem rows */
   .row { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; overflow: hidden; transition: border-color .15s; }
-  .row:hover { border-color: #3a4048; }
+  .row:hover { border-color: var(--border-hover); }
   .row.done { border-left: 3px solid var(--done); }
   .row.review { border-left: 3px solid var(--review); }
   .row .head { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 14px; padding: 12px 16px; cursor: pointer; }
@@ -93,9 +126,9 @@
   .diff { font-family: var(--mono); font-size: 11px; font-weight: 700; }
   .diff.e { color: var(--easy); } .diff.m { color: var(--mid); } .diff.h { color: var(--hard); }
   .state-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim); border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; font-family: var(--sans); white-space: nowrap; transition: all .15s; }
-  .state-btn:hover { color: var(--text); border-color: #3a4048; }
+  .state-btn:hover { color: var(--text); border-color: var(--border-hover); }
   .daily-btn.ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text-dim); }
-  .daily-btn.ghost:hover { color: var(--text); border-color: #3a4250; }
+  .daily-btn.ghost:hover { color: var(--text); border-color: var(--border-hover); }
   .state-btn.done { background: rgba(52,211,153,.12); color: var(--done); border-color: rgba(52,211,153,.3); }
   .state-btn.review { background: rgba(96,165,250,.12); color: var(--review); border-color: rgba(96,165,250,.3); }
 
@@ -105,7 +138,7 @@
   @media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
   .detail h4 { font-size: 11px; letter-spacing: 1.5px; color: var(--text-faint); margin-bottom: 8px; font-weight: 600; }
   .detail ul { padding-left: 18px; color: var(--text-dim); font-size: 13px; line-height: 1.8; }
-  .detail pre { background: #0c0e11; border: 1px solid var(--border); border-radius: 6px; padding: 12px; overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.65; color: #cdd3dc; }
+  .detail pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 12px; overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.65; color: var(--code-text); }
   .detail .empty { color: var(--text-faint); font-size: 13px; line-height: 1.8; }
   .lc-link { display: inline-block; margin-top: 8px; font-size: 12px; }
 
@@ -139,13 +172,13 @@
   .judge-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .judge-status { font-size: 11px; color: var(--text-faint); }
   .judge-tag { font-size: 10px; color: var(--accent); background: var(--accent-dim); padding: 2px 6px; border-radius: 4px; letter-spacing: 0; font-weight: 600; }
-  .code-editor { width: 100%; min-height: 300px; background: #0c0e11; border: 1px solid var(--border); border-radius: 6px; color: #cdd3dc; font-family: var(--mono); font-size: 12.5px; line-height: 1.65; padding: 12px; resize: vertical; tab-size: 4; outline: none; white-space: pre; overflow-x: auto; }
+  .code-editor { width: 100%; min-height: 300px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; color: var(--code-text); font-family: var(--mono); font-size: 12.5px; line-height: 1.65; padding: 12px; resize: vertical; tab-size: 4; outline: none; white-space: pre; overflow-x: auto; }
   .code-editor:focus { border-color: var(--accent); }
   .judge-out { font-family: var(--mono); font-size: 12px; line-height: 1.7; }
   .judge-out .pass { color: var(--easy); }
   .judge-out .fail { color: var(--hard); }
   .judge-sum { color: var(--text-dim); margin-top: 4px; border-top: 1px solid var(--border); padding-top: 6px; }
-  .judge-stdout { background: #0c0e11; border: 1px solid var(--border); border-radius: 6px; padding: 10px; margin: 0; color: #cdd3dc; overflow-x: auto; white-space: pre-wrap; }
+  .judge-stdout { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px; margin: 0; color: var(--code-text); overflow-x: auto; white-space: pre-wrap; }
   .judge-empty { color: var(--text-faint); }
   @media (max-width: 860px) { .code-editor { min-height: 220px; } }
   /* 题意 */
@@ -159,14 +192,21 @@
   .problem-link { font-size: 12px; }
   .problem-body { font-size: 13.5px; line-height: 1.8; color: var(--text-dim); }
   .problem-body p { margin: 0 0 8px; }
-  .problem-body pre { background: #0c0e11; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: #cdd3dc; margin: 0 0 8px; white-space: pre; }
-  .problem-body code { font-family: var(--mono); font-size: 12px; background: var(--surface-2); padding: 1px 4px; border-radius: 3px; color: #ffd479; }
-  .problem-body pre code { background: none; padding: 0; color: #cdd3dc; }
+  .problem-body pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--code-text); margin: 0 0 8px; white-space: pre; }
+  .problem-body code { font-family: var(--mono); font-size: 12px; background: var(--surface-2); padding: 1px 4px; border-radius: 3px; color: var(--inline-code); }
+  .problem-body pre code { background: none; padding: 0; color: var(--code-text); }
   .problem-body strong { color: var(--text); }
   .problem-body ul, .problem-body ol { padding-left: 20px; margin: 0 0 8px; }
   .problem-body li { margin-bottom: 4px; }
   .problem-body img { max-width: 100%; border-radius: 4px; }
 </style>
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem("lc200.theme") === "light") document.documentElement.setAttribute("data-theme", "light");
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
 <header>
@@ -175,6 +215,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
     <input id="q" type="text" placeholder="搜索题号 / 题名 / 分类 / 思路关键词">
   </div>
+  <button class="daily-btn ghost" id="themeBtn" title="切换深色/浅色主题">浅色</button>
   <button class="daily-btn ghost" id="exportBtn" title="导出打卡记录为 JSON 文件">备份</button>
   <button class="daily-btn ghost" id="importBtn" title="从 JSON 文件恢复打卡记录">恢复</button>
   <button class="daily-btn" id="dailyToggle">今日必刷</button>
