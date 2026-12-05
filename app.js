@@ -312,6 +312,25 @@
       rerender();
     }
   });
+  /* ---------- 深色/浅色主题 ---------- */
+  var themeBtn = document.getElementById("themeBtn");
+  function themeIsLight() {
+    return document.documentElement.getAttribute("data-theme") === "light";
+  }
+  function syncThemeBtn() {
+    if (themeBtn) themeBtn.textContent = themeIsLight() ? "深色" : "浅色";
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = themeIsLight() ? "dark" : "light";
+      if (next === "light") document.documentElement.setAttribute("data-theme", "light");
+      else document.documentElement.removeAttribute("data-theme");
+      try { localStorage.setItem("lc200.theme", next); } catch (e) {}
+      syncThemeBtn();
+    });
+    syncThemeBtn();
+  }
+
   document.getElementById("dailyToggle").addEventListener("click", function () {
     var el = document.getElementById("daily");
     var collapsed = el.dataset.collapsed === "1";
